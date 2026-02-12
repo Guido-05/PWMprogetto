@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <!-- Titolo della pagina con icona di gioco -->
+    <ion-title>
+      <ion-icon name="game-controller-outline"></ion-icon>
+      Registrazione
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="register-content">
+  <!-- container principale registrazione -->
+  <div class="register-container">
+    <div class="logo-section">
+      <ion-icon name="game-controller-outline" class="logo-icon"></ion-icon>
+      <h1><img src="assets/icon/goose.png" alt="goose" class="icon-inline"> Gioco dell'Oca <img src="assets/icon/goose.png" alt="goose" class="icon-inline"></h1>
+      <p>Crea il tuo account per giocare</p>
+    </div>
+
+    <!-- card container di registrazione -->
+    <ion-card class="register-card">
+      <ion-card-header>
+        <ion-card-title>Registrazione</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Username</ion-label>
+          <ion-input 
+            [(ngModel)]="user.username" 
+            placeholder="Scegli un username"
+            type="text">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Password</ion-label>         
+          <ion-input 
+            [(ngModel)]="user.password" 
+            placeholder="Password (min 4 caratteri)"
+            [type]="showPassword ? 'text' : 'password'">
+          </ion-input>
+          <ion-button 
+            fill="clear" 
+            slot="end" 
+            (click)="togglePasswordVisibility()"
+            class="password-toggle">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Conferma Password</ion-label>
+          <ion-input 
+            [(ngModel)]="confirmPassword" 
+            placeholder="Ripeti la password"
+            [type]="showConfirmPassword ? 'text' : 'password'">
+          </ion-input>
+          <!-- bottone per mostrare/nascondere la conferma password -->
+          <ion-button 
+            fill="clear" 
+            slot="end" 
+            (click)="toggleConfirmPasswordVisibility()"
+            class="password-toggle">
+            <ion-icon [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- bottone registrazione -->
+        <ion-button 
+          expand="block" 
+          color="primary" 
+          (click)="register()" 
+          class="register-button">
+          Registrati
+        </ion-button>
+
+        <div class="login-link">
+          <ion-text color="medium">
+            Hai già un account? 
+          </ion-text>
+          <!-- bottone login-->
+          <ion-button 
+            fill="clear" 
+            color="primary" 
+            (click)="goToLogin()">
+            Accedi qui
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

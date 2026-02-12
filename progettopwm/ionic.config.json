@@ -1,0 +1,7 @@
+{
+  "name": "progettopwm",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

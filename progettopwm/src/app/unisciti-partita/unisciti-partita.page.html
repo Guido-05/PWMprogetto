@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <ion-icon name="people-outline"></ion-icon>
+      Partite Disponibili
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadAvailableGames()" [disabled]="loading">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="join-game-content">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      pullingText="Trascina per aggiornare"
+      refreshingSpinner="circles"
+      refreshingText="Caricamento...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <div class="page-header">
+    <ion-icon name="game-controller-outline" class="header-icon"></ion-icon>    <h1>Partite Disponibili</h1>
+  </div>
+
+  <div class="games-container" *ngIf="!loading">
+    <!-- nessuna partita disponibile -->
+    <ion-card class="no-games-card" *ngIf="availableGames.length === 0">
+      <ion-card-content>
+        <div class="no-games-content">
+          <h2>Nessuna partita disponibile</h2>
+          <p>Non ci sono partite in attesa di giocatori al momento. <br><br>Le partite vengono mostrate in ordine di creazione e puoi unirti solo alla prima disponibile. <br><br>Torna più tardi o crea una nuova partita! </p>
+          <ion-button color="primary" (click)="goBack()">
+            Torna alla Lobby
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- partite disponibili -->
+    <div class="games-list" *ngIf="availableGames.length > 0">
+      <ion-card class="game-item" *ngFor="let game of availableGames; let i = index" 
+               [class.disabled-game]="!isGameAccessible(game.game_id)">
+        <ion-card-header>
+          <div class="game-header">
+            <ion-card-title>
+              <span class="game-emoji">{{ getGameEmoji(game.game_id) }}</span>
+              Partita #{{ getShortGameId(game.game_id) }}
+              <span class="position-indicator" *ngIf="i > 0">({{ i + 1 }}°)</span>
+            </ion-card-title>
+            <div class="badges-container">
+              <ion-badge [color]="getOccupancyColor(game.current_players, game.max_players)" class="status-badge">
+                {{ getOccupancyDescription(game.current_players, game.max_players) }}
+              </ion-badge>
+              <ion-badge [color]="getGameStatusColor(game.game_id)" class="access-badge">
+                {{ getGameStatusMessage(game.game_id) }}
+              </ion-badge>
+            </div>
+          </div>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <div class="game-info">
+            <div class="info-item">
+              <ion-icon name="people-outline"></ion-icon>
+              <span>{{ game.current_players }}/{{ game.max_players }} giocatori</span>
+            </div>
+            <div class="info-item">
+              <ion-icon name="game-controller-outline"></ion-icon>
+              <span>ID: #{{ getShortGameId(game.game_id) }}</span>
+            </div>
+            <div class="info-item" *ngIf="game.max_players > 2">
+              <ion-icon name="people-outline"></ion-icon>
+              <span>Partita multipla ({{game.max_players}} max)</span>
+            </div>
+            <div class="info-item" *ngIf="game.max_players === 2">
+              <ion-icon name="people-outline"></ion-icon>
+              <span>Sfida 1 vs 1</span>
+            </div>
+          </div>
+          
+          <ion-button 
+              expand="block" 
+              [color]="isGameAccessible(game.game_id) ? 'primary' : 'medium'" 
+              [disabled]="!isGameAccessible(game.game_id)"
+              (click)="joinGame(game.game_id)"
+              class="join-button">
+              <span *ngIf="isGameAccessible(game.game_id)">Unisciti alla Partita</span>
+              <span *ngIf="!isGameAccessible(game.game_id)">In coda</span>
+            </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- caricamento  -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="loading-content">
+      <ion-icon name="game-controller-outline" class="loading-icon"></ion-icon>
+      <p>Caricamento partite...</p>
+    </div>
+  </div>
+</ion-content>

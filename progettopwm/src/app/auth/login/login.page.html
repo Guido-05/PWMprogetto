@@ -1,0 +1,80 @@
+<ion-header>
+  <!-- toolbar principale con colore primario -->
+  <ion-toolbar color="primary">
+    <!-- titolo della pagina con icona -->
+    <ion-title>
+      <ion-icon name="game-controller-outline"></ion-icon>
+      Gioco dell'Oca - Accedi
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- contenuto principale della pagina con classe CSS -->
+<ion-content class="login-content">
+  <!-- container principale -->
+  <div class="login-container">
+    <div class="logo-section">
+      <ion-icon name="game-controller-outline" class="logo-icon"></ion-icon>
+      <h1><img src="assets/icon/goose.png" alt="goose" class="icon-inline"> Gioco dell'Oca <img src="assets/icon/goose.png" alt="goose" class="icon-inline"></h1>
+      <p>Accedi per iniziare a giocare</p>
+    </div>
+
+    <!-- card container per il form di login -->
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title>Accesso</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <ion-item>
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Username</ion-label>
+          <ion-input 
+            [(ngModel)]="user.username" 
+            placeholder="Inserisci il tuo username"
+            type="text">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="key-outline" slot="start"></ion-icon>
+          <ion-label position="stacked">Password</ion-label>
+          <ion-input 
+            [(ngModel)]="user.password" 
+            placeholder="Inserisci la tua password"
+            [type]="showPassword ? 'text' : 'password'">
+          </ion-input>
+          <ion-button 
+            fill="clear" 
+            slot="end" 
+            (click)="togglePasswordVisibility()"
+            class="password-toggle">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- bottone login -->
+        <ion-button 
+          expand="block" 
+          color="primary" 
+          (click)="login()" 
+          class="login-button">
+          Accedi
+        </ion-button>
+
+        <div class="register-link">
+          <ion-text color="medium">
+            Non hai un account? 
+          </ion-text>
+          <!-- bottone per navigare alla pagina di registrazione -->
+          <ion-button 
+            fill="clear" 
+            color="primary" 
+            (click)="goToRegister()">
+            Registrati qui
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

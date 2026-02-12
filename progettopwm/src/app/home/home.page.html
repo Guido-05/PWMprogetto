@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="game-controller-outline"></ion-icon>
+      Game Lobby
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="lobby-content">
+  <div class="lobby-container">
+    <!-- sezione di benvenuto-->
+    <div class="welcome-section">
+      <ion-icon name="game-controller-outline" class="logo-icon"></ion-icon>
+      <div class="welcome-title">
+        <h1 class="main-title">
+          <div class="title-line">
+            <span class="title-emoji"><img src="assets/icon/goose.png" alt="goose" class="icon-inline"></span>
+            <span class="title-word magic-text">Gioco dell'Oca!</span>
+            <span class="title-emoji"><img src="assets/icon/goose.png" alt="goose" class="icon-inline"></span>
+          </div>
+        </h1>
+      </div>      <div class="user-info">
+        <ion-icon name="person-outline"></ion-icon>
+        <ion-text>{{ username }}</ion-text>
+      </div>
+    </div>
+
+    <!-- opzionii gioco -->
+    <ion-grid class="game-options">
+      <ion-row>        <ion-col size="12" size-md="4">
+          <ion-card class="game-card create-game" (click)="createGame()">
+            <ion-card-header>
+              <div class="card-icon">
+                <ion-icon name="game-controller"></ion-icon>
+              </div>
+              <ion-card-title>Crea Partita</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Crea una nuova partita e invita fino a 4 giocatori </p>
+              <ion-button expand="block" color="success" class="action-button">
+                 Crea Partita
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="4">
+          <ion-card class="game-card join-game" (click)="joinGame()">
+            <ion-card-header>
+              <div class="card-icon">
+                <ion-icon name="people-outline"></ion-icon>
+              </div>
+              <ion-card-title>Unisciti a Partita</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Trova e unisciti a partite create da altri giocatori </p>
+              <ion-button expand="block" color="primary" class="action-button">
+                Cerca Partite
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="4">
+          <ion-card class="game-card vs-cpu" (click)="createGameVsCPU()">
+            <ion-card-header>
+              <div class="card-icon">
+                <ion-icon name="logo-ionitron"></ion-icon>
+              </div>
+              <ion-card-title> VS CPU</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <p>Sfida il computer in una partita per due giocatori </p>
+              <ion-button expand="block" color="warning" class="action-button">
+                 Sfida CPU
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>    <!-- REgole -->
+    <ion-card class="rules-card">
+      <ion-card-header>
+        <ion-card-title>
+          <div class="rules-title">
+            Come Giocare al Gioco dell'Oca 
+          </div>
+          <div class="rules-subtitle">
+            Impara le regole e divertiti! 
+          </div>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="rules-list">
+          <div class="rule-item move-rule">
+            <div class="rule-emoji"><img src="assets/icon/dado.png" alt="dado" class="icon-emoji"></div>
+            <div class="rule-content">
+              <div class="rule-title">Movimento</div>
+              <div class="rule-description">Tira il dado per muovere la tua pedina sul tabellone magico!</div>
+            </div>
+          </div>
+          <div class="rule-item danger-rule">
+            <div class="rule-emoji"><img src="assets/icon/back (1).png" alt="back" class="icon-emoji"></div>
+            <div class="rule-content">
+              <div class="rule-title">Caselle ROSSE - Attenzione!</div>
+              <div class="rule-description">Evita le caselle ROSSE che ti fanno tornare indietro!</div>
+            </div>
+          </div>
+          <div class="rule-item warning-rule">
+            <div class="rule-emoji"><img src="assets/icon/forbidden.png" alt="forbidden" class="icon-emoji"></div>
+            <div class="rule-content">
+              <div class="rule-title">Caselle ARANCIONI - Pausa!</div>
+              <div class="rule-description">Attento alle caselle ARANCIONI che ti fanno saltare il turno!</div>
+            </div>
+          </div>
+          <div class="rule-item victory-rule">
+            <div class="rule-emoji"><img src="assets/icon/trophy (1).png" alt="trophy" class="icon-emoji"></div>
+            <div class="rule-content">
+              <div class="rule-title">Vittoria!</div>
+              <div class="rule-description">Il primo giocatore a raggiungere la casella 63 vince!</div>
+            </div>
+          </div>
+          <div class="rule-item special-rule">
+            <div class="rule-emoji"><img src="assets/icon/repeat.png" alt="repeat" class="icon-emoji"></div>
+            <div class="rule-content">
+              <div class="rule-title">Rimbalzo Magico</div>
+              <div class="rule-description">Se superi la casella 63, rimbalzi indietro del surplus!</div>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

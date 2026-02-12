@@ -1,0 +1,211 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="game-controller-outline"></ion-icon>
+      Gioco dell'Oca
+    </ion-title>    <ion-buttons slot="end">
+      <ion-button 
+        (click)="goToLobby()"
+        title="Torna alla Home">
+        <ion-icon name="home-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="game-content">
+  <div class="game-container" *ngIf="gameState">
+      <!-- stato del gioco -->
+    <ion-card class="status-card">
+      <ion-card-content>
+        <div class="status-info">
+          <div class="status-text">
+            <ion-badge [color]="gameState.game.status === 'ongoing' ? 'success' : gameState.game.status === 'finished' ? 'secondary' : 'warning'">
+              {{ getGameStatusText() }}
+            </ion-badge>
+            <p class="turn-info" *ngIf="gameState.game.status === 'ongoing'">
+              {{ getCurrentPlayerTurn() }}
+            </p>            <!-- messaggio per i giocatori in attesa -->
+            <div class="waiting-message" *ngIf="gameState.game.status === 'waiting'">
+            </div>
+
+            <!-- informazioni sui giocatori -->
+          </div>
+          <div class="players-count">
+            <ion-icon name="people-outline"></ion-icon>
+            <span>{{ gameState.game.players.length }} giocatori</span>
+          </div>
+          
+          <!-- iD della partita -->
+          <div class="game-id-info">
+            <ion-icon name="game-controller-outline"></ion-icon>
+            <span> ID: #{{ getShortGameId() }}</span>
+          </div>
+          
+          <!-- informazioni creatore partita -->
+          <div class="creator-info" *ngIf="gameState.game.creator">
+            <ion-icon name="star-outline"></ion-icon>
+            <span>Creatore: {{ getGameCreatorName() }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>    <!-- vincitore che mostra a fine gioco -->
+    <ion-card class="winner-card" *ngIf="gameState.game.status === 'finished'">
+      <ion-card-content>
+        <div class="winner-content">
+          <div class="celebration-emojis"><img src="assets/icon/trophy (1).png" alt="trophy" class="icon-celebration"></div>
+          <h2> Partita Terminata! </h2>
+          <p *ngIf="gameState.game.winner === currentUserId" class="winner-text">
+             COMPLIMENTI! HAI VINTO! <br>
+            Sei il campione del Gioco dell'Oca! 
+          </p>
+          <p *ngIf="gameState.game.winner !== currentUserId" class="loser-text">
+            <span *ngIf="gameState.game.winner"><img src="assets/icon/trophy (1).png" alt="trophy" class="icon-inline"> Ha vinto {{ getUsernameById(gameState.game.winner) }}! <img src="assets/icon/trophy (1).png" alt="trophy" class="icon-inline"></span>
+            <span *ngIf="!gameState.game.winner">Partita terminata</span><br>
+             Ci riproverai la prossima volta!
+          </p>
+          <div class="celebration-emojis"><img src="assets/icon/trophy (1).png" alt="trophy" class="icon-celebration"></div>        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- tabellone gioco -->
+    <ion-card class="board-card">      <ion-card-header>
+        <ion-card-title>Tabellone del Gioco dell'Oca</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="board-container">
+          <div class="board-grid">            <div 
+              *ngFor="let cell of board" 
+              [class]="getCellClass(cell)"
+              [attr.data-cell]="cell">
+              
+              <div class="cell-content">
+                <div class="cell-number">{{ cell }}</div>
+                <div class="cell-emoji">
+                  <img *ngIf="cell === 63" src="assets/icon/trophy (1).png" alt="trophy" class="icon-emoji">
+                  <span *ngIf="cell !== 63">{{ getCellEmoji(cell) }}</span>
+                </div>
+              </div>
+              
+              <!-- CAselle speciali -->
+              <div class="special-indicator" *ngIf="isSpecialCell(cell)">
+                <span class="special-text">
+                  {{ getSpecialCellType(cell) === 'back' ? '⬅️' : getSpecialCellType(cell) === 'skip' ? '⏸️' : '➡️' }}
+                </span>
+              </div>
+              
+              <!-- giocatori sulle caselle  -->
+              <div class="players-on-cell" *ngIf="getPlayersOnCell(cell).length > 0"
+                   [class.two-players]="getPlayersOnCell(cell).length === 2"
+                   [class.three-players]="getPlayersOnCell(cell).length === 3"
+                   [class.four-players]="getPlayersOnCell(cell).length === 4">
+                <!-- disposizione geometrica dei giocatori -->
+                <div 
+                  *ngFor="let player of getPlayersOnCell(cell); let i = index" 
+                  class="player-piece"
+                  [class.current-user]="player.user_id === currentUserId"
+                  [class.cpu-player]="player.is_cpu"
+                  [class.position-0]="i === 0"
+                  [class.position-1]="i === 1" 
+                  [class.position-2]="i === 2"
+                  [class.position-3]="i === 3"
+                  [style.z-index]="20 + i"
+                  [title]="player.is_cpu ? 'CPU' : getUsernameById(player.user_id)">
+                  <ion-icon *ngIf="player.is_cpu" name="logo-ionitron"></ion-icon>
+                  <span *ngIf="!player.is_cpu">{{ getPlayerInitial(player) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- controlli -->
+    <ion-card class="controls-card">
+      <ion-card-content>
+        <div class="controls-container">         
+          <div class="dice-container">
+            <div class="dice" [class.rolling]="isRolling">
+              <div class="dice-face">
+                <span *ngIf="diceValue" class="dice-number">{{ diceValue }}</span>
+                <span *ngIf="!diceValue" class="dice-placeholder">🎲</span>
+              </div>
+            </div>
+            
+            <ion-button 
+              expand="block" 
+              color="primary" 
+              [disabled]="!isMyTurn() || gameState.game.status !== 'ongoing' || isRolling"
+              (click)="rollDice()"
+              class="roll-button">
+              <span *ngIf="!isRolling">🎲 Tira il Dado</span>
+              <span *ngIf="isRolling">Tirando...</span>
+            </ion-button>
+            
+            <p class="dice-hint" *ngIf="!isMyTurn() && gameState.game.status === 'ongoing'">
+              {{ getCurrentPlayerTurn() }}
+            </p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- lista di giocatori -->
+    <ion-card class="players-card">      <ion-card-header>
+        <ion-card-title>
+          Giocatori in Partita
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let player of gameState.game.players" class="player-item">            <div class="player-info" slot="start">
+              <div 
+                class="player-avatar"
+                [class.current-user]="player.user_id === currentUserId"
+                [class.cpu-player]="player.is_cpu">
+                <ion-icon *ngIf="player.is_cpu" name="logo-ionitron"></ion-icon>
+                <span *ngIf="!player.is_cpu">{{ getUsernameById(player.user_id).charAt(0).toUpperCase() }}</span>
+              </div>
+            </div>
+            
+            <ion-label>
+              <h3>
+                <ion-icon *ngIf="player.is_cpu" name="logo-ionitron" style="font-size: 16px; vertical-align: middle;"></ion-icon>
+                {{ player.is_cpu ? ' CPU' : getUsernameById(player.user_id) }}
+              </h3>
+              <p>Posizione: Casella {{ player.position }} 
+                <img *ngIf="player.position === 63" src="assets/icon/trophy (1).png" alt="trophy" class="icon-inline">
+                <span *ngIf="player.position !== 63">{{ getCellEmoji(player.position) }}</span>
+              </p>
+              <p *ngIf="player.skip_turn" class="skip-turn">
+                 Deve saltare il prossimo turno
+              </p>
+            </ion-label>
+              <div slot="end">
+              <ion-badge 
+                [color]="player.user_id === gameState.game.current_turn ? 'success' : 'medium'"
+                *ngIf="gameState.game.status === 'ongoing'">
+                {{ player.user_id === gameState.game.current_turn ? ' Turno' : '⏳ Aspetta' }}
+              </ion-badge>
+              <ion-badge 
+                color="warning" 
+                *ngIf="gameState.game.winner && gameState.game.winner === player.user_id">
+                <img src="assets/icon/trophy (1).png" alt="trophy" class="icon-inline"> Vincitore
+              </ion-badge>
+            </div>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+  <!-- caricamento -->
+  <div class="loading-container" *ngIf="!gameState">
+    <div class="loading-content">
+      <ion-icon name="game-controller-outline" class="loading-icon"></ion-icon>
+      <p>Caricamento partita...</p>
+    </div>
+  </div>
+</ion-content>

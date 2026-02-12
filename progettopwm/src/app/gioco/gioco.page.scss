@@ -1,0 +1,1162 @@
+/* container principale della pagina di gioco e animazioni */
+.game-content {
+  --background: linear-gradient(135deg, #f093fb 0%, #f5576c 25%, #4facfe 50%, #00f2fe 75%, #a8edea 100%);
+  position: relative;
+  overflow: hidden;
+
+  
+  /* elemento che crea un gradienti  sovrapposti */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 25% 75%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(79, 172, 254, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(168, 237, 234, 0.3) 0%, transparent 50%);
+    animation: floatingBubbles 25s ease-in-out infinite;
+    z-index: 0;
+  }
+
+
+  /* container principale con layout centrato e responsive */
+  .game-container {
+    padding: 1rem;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+
+  /* card principale con informazioni di stato, turno e controlli */
+  .status-card {
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+    background: rgba(255,255,255,0.95);
+    border: 3px solid #4CAF50;
+
+    /* container principale delle informazioni  */
+    .status-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+
+      /* container per tutti i testi informativi */
+      .status-text {
+        /* informazioni sul turno corrente */
+        .turn-info {
+          margin: 0.5rem 0 0 0;
+          font-weight: bold;
+          color: #2E7D32;
+          font-size: 1.1rem;
+        }        /* bottone per avviare la partita */
+        .start-game-btn {
+          margin-top: 0.5rem;
+          height: 45px;
+          font-size: 1rem;
+          font-weight: bold;
+        }
+
+        /* container centrato per il bottone di avvio */
+        .start-game-container {
+          display: flex;
+          justify-content: center;
+          margin-top: 1rem;
+        }
+
+        /* container per il bottone di chiusura partita */
+        .close-game-container {
+          display: flex;
+          justify-content: center;
+          margin-top: 0.5rem;
+        }
+
+        /* bottone per chiudere la partita */
+        .close-game-btn {
+          height: 40px;
+          font-size: 0.9rem;
+          font-weight: bold;
+        }
+
+        /* container per messaggi di attesa e avvisi */
+        .waiting-message, .insufficient-players {
+          display: flex;
+          justify-content: center;
+          margin-top: 1rem;
+        }        /* stile base per testi di attesa e insufficienti giocatori */
+        .waiting-text, .insufficient-text {
+          color: #ff9800;
+          font-weight: bold;
+          font-size: 1rem;
+          text-align: center;
+          margin: 0;
+          padding: 0.5rem;
+          background: rgba(255, 152, 0, 0.1);
+          border-radius: 8px;
+          border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        /* testo per stato "pronto" con animazione */
+        .ready-text {
+          color: #4CAF50 !important;
+          background: rgba(76, 175, 80, 0.1) !important;
+          border-color: rgba(76, 175, 80, 0.3) !important;
+          animation: pulse 2s infinite;
+        }
+
+        /* animazione pulse */
+        @keyframes pulse {
+          0% { opacity: 1; }
+          50% { opacity: 0.7; }
+          100% { opacity: 1; }
+        }
+
+        /* testo per giocatori insufficienti (rosso) */
+        .insufficient-text {
+          color: #f44336;
+          background: rgba(244, 67, 54, 0.1);
+          border-color: rgba(244, 67, 54, 0.3);
+        }
+      }
+
+      /* badge con numero di giocatori connessi */
+      .players-count {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #4CAF50;
+        font-weight: bold;
+
+        ion-icon {
+          font-size: 1.3rem;
+        }
+      }
+
+      /* informazioni ID della partita */
+      .game-id-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #2196F3;
+        font-weight: bold;
+        margin-top: 0.5rem;
+
+        ion-icon {
+          font-size: 1.3rem;
+        }
+      }
+
+      /* informazioni sul creatore della partita */
+      .creator-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #FF9800;
+        font-weight: bold;
+        margin-top: 0.5rem;
+
+        ion-icon {
+          font-size: 1.3rem;
+          color: #FFD700;
+        }
+      }
+    }
+  }
+
+  /* card speciale mostrata quando qualcuno vince */
+  .winner-card {
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffd700, #ffed4e, #fff59d);
+    border: 4px solid #ff6b35;
+    animation: celebration 2s ease-in-out infinite alternate;
+    
+    /* container del contenuto di vittoria */
+    .winner-content {
+      text-align: center;
+      padding: 1.5rem;
+
+      /* emoji  animate */
+      .celebration-emojis {
+        font-size: 1.5rem;
+        margin: 0.5rem 0;
+        animation: bounce 1s infinite;
+      }
+
+      /* titolo principale di vittoria */
+      h2 {
+        color: #d84315;
+        margin: 1rem 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      }
+
+      /* testo del vincitore */
+      .winner-text {
+        color: #2e7d32;
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin: 1rem 0;
+        line-height: 1.4;
+      }
+
+      /* testo per i perdenti */
+      .loser-text {
+        color: #5d4037;
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 1rem 0;
+        line-height: 1.4;
+      }
+    }
+  }
+
+
+  /* card principale contenente il tabellone 8x8 */
+  .board-card {
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    margin: 1rem auto;
+    background: rgba(255,255,255,0.98);
+    border: 3px solid #4CAF50;
+    max-width: 600px; /* Dimensione massima del tabellone */
+    width: 100%;
+
+    /* titolo della card tabellone */
+    ion-card-title {
+      text-align: center;
+      color: #2E7D32;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    /* container del tabellone con layout centrato */
+    .board-container {
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      
+      /* griglia principale con 64 caselle disposte in 8 colonne */
+      .board-grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 4px;
+        padding: 15px;
+        background: linear-gradient(45deg, #e8f5e8, #f1f8e9);
+        border-radius: 15px;
+        border: 2px solid #81c784;
+        max-width: 500px; /* Dimensione massima della griglia */
+        width: 100%;
+        margin: 0 auto;
+
+        /* casella individuale con layout e animazioni */
+        .board-cell {
+          aspect-ratio: 1;
+          border: 2px solid #a5d6a7;
+          border-radius: 12px;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+          min-height: 50px; /* Dimensione ottimale per le caselle */
+          background: #ffffff;
+
+          /* caselle pari con gradiente verde chiaro */
+          &.even-cell {
+            background: linear-gradient(135deg, #f8fffe, #e8f8f5);
+          }
+
+          /* caselle dispari con gradiente giallo chiaro */
+          &.odd-cell {
+            background: linear-gradient(135deg, #fff8e1, #fff3c4);
+          }
+
+          /* casella di partenza (verde) con animazione pulse */
+          &.start-cell {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            font-weight: bold;
+            border-color: #388e3c;
+            border-width: 3px;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.8);
+            animation: startPulse 2s ease-in-out infinite;
+          }
+
+          /* casella di arrivo con animazione glow */
+          &.end-cell {
+            background: linear-gradient(135deg, #FFD700, #FFA000);
+            color: #8B4513;
+            font-weight: bold;
+            border-color: #FF8F00;
+            border-width: 3px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            animation: victoryGlow 2s ease-in-out infinite;
+          }
+
+          /* caselle speciali con effetti particolari */
+          &.special-cell {
+            border-width: 3px;
+            animation: specialGlow 2s ease-in-out infinite alternate;
+            
+            /* casella "torna indietro" (rossa) */
+            &.special-back {
+              border-color: #f44336;
+              background: linear-gradient(135deg, #ffebee, #ffcdd2, #ef9a9a);
+              box-shadow: 0 0 12px rgba(244, 67, 54, 0.6);
+              color: #b71c1c;
+              font-weight: bold;
+            }
+
+            /* casella "salta turno" (arancione) */
+            &.special-skip {
+              border-color: #ff9800;
+              background: linear-gradient(135deg, #fff3e0, #ffe0b2, #ffcc02);
+              box-shadow: 0 0 12px rgba(255, 152, 0, 0.6);
+              color: #e65100;
+              font-weight: bold;
+            }
+
+            /* casella "vai avanti" (blu) */
+            &.special-forward {
+              border-color: #2196f3;
+              background: linear-gradient(135deg, #e3f2fd, #bbdefb, #64b5f6);
+              box-shadow: 0 0 12px rgba(33, 150, 243, 0.6);
+              color: #0d47a1;
+              font-weight: bold;
+            }
+          }
+
+          /* casella con giocatori presenti (ingrandita) */
+          &.has-players {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            z-index: 10;
+          }
+
+          /* container principale del contenuto */
+          .cell-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+          }
+
+          /* numero della casella (angolo superiore sinistro) */
+          .cell-number {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            font-size: 0.65rem;
+            font-weight: bold;
+            color: #666;
+            z-index: 1;
+            background: rgba(255,255,255,0.8);
+            padding: 1px 3px;
+            border-radius: 3px;
+          }
+
+          /* emoji decorativa della casella */
+          .cell-emoji {
+            font-size: 1.2rem;
+            z-index: 2;
+          }
+
+          /* indicatore per caselle speciali (angolo superiore destro) */
+          .special-indicator {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            z-index: 3;
+
+            /* testo dell'indicatore speciale */
+            .special-text {
+              font-size: 0.9rem;
+              background: rgba(255,255,255,0.9);
+              padding: 1px 3px;
+              border-radius: 3px;
+            }
+          }
+
+          /* container per le pedine dei giocatori sulla casella - MASSIMA VISIBILITÀ */
+          .players-on-cell {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50; 
+            
+            /* 2 giocatori spazio */
+            &.two-players {
+              .player-piece {
+                &.position-0 { transform: translateX(-16px); }
+                &.position-1 { transform: translateX(16px); }
+              }
+            }
+            
+            /* 3 giocatori */
+            &.three-players {
+              .player-piece {
+                &.position-0 { transform: translate(0, -14px); }       /* in alto al centro */
+                &.position-1 { transform: translate(-16px, 10px); }    /* in basso a sinistra */
+                &.position-2 { transform: translate(16px, 10px); }     /* in basso a destra */
+              }
+            }
+            
+            /* 4 giocatori */
+            &.four-players {
+              .player-piece {
+                &.position-0 { transform: translate(-14px, -14px); }   /* alto sinistra */
+                &.position-1 { transform: translate(14px, -14px); }    /* alto destra */
+                &.position-2 { transform: translate(-14px, 14px); }    /* basso sinistra */
+                &.position-3 { transform: translate(14px, 14px); }     /* basso destra */
+              }
+            }
+            
+            /* sfondo  per caselle */
+            &:has(.player-piece:nth-child(2)) {
+              &::before {
+                content: '';
+                position: absolute;
+                top: -4px;
+                left: -4px;
+                right: -4px;
+                bottom: -4px;
+                background: rgba(255, 215, 0, 0.2);
+                border-radius: 6px;
+                border: 1px solid #DDD;
+                z-index: 45;
+              }
+            }
+          }
+
+          /* pedina visibile*/
+          .player-piece {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2196F3;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid white;
+            box-shadow: 
+              0 3px 8px rgba(0,0,0,0.5),
+              0 0 0 1px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            opacity: 1 !important; 
+            visibility: visible !important; 
+            pointer-events: auto;
+            z-index: 60;
+
+            /* colore distinzione */
+            &.position-0 { 
+              background: #e53e3e !important; 
+              border-color: #ffd700 !important; 
+            }
+            &.position-1 { 
+              background: #3182ce !important; 
+              border-color: #ffffff !important; 
+            }
+            &.position-2 { 
+              background: #38a169 !important; 
+              border-color: #000000 !important;
+            }
+            &.position-3 { 
+              background: #9f7aea !important; 
+              border-color: #ffd700 !important; 
+            }
+
+            /* utente corrente */
+            &.current-user {
+              width: 28px !important;
+              height: 28px !important;
+              border-width: 4px !important;
+              z-index: 100 !important;
+              box-shadow: 
+                0 4px 12px rgba(0,0,0,0.7),
+                0 0 0 2px rgba(255, 215, 0, 0.8) !important;
+              
+              /* bordo dorato fisso */
+              border-color: #FFD700 !important;
+            }
+
+            /* cpu arancione */
+            &.cpu-player {
+              background: #dd6b20 !important; 
+              border-color: #ffffff !important;
+            }
+
+            /* hover */
+            &:hover {
+              transform: scale(1.3) !important;
+              z-index: 999 !important;
+              box-shadow: 
+                0 6px 15px rgba(0,0,0,0.7),
+                0 0 0 3px rgba(255,255,255,0.9);
+            }
+            
+            /* testo*/
+            span {
+              opacity: 1 !important;
+              visibility: visible !important;
+              color: white;
+              font-weight: bold;
+              text-shadow: 
+                1px 1px 2px rgba(0,0,0,0.8),
+                -1px -1px 1px rgba(0,0,0,0.8);
+              font-size: 0.65rem;
+              line-height: 1;
+            }
+          }
+              }
+
+          /* indicatore numerico per giocatori aggiuntivi */
+          .player-count-indicator {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #E91E63;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            animation: pulse 2s infinite;
+            
+            span {
+              color: white;
+              font-size: 0.55rem;
+              line-height: 1;
+              text-shadow: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* card contenente il dado e il bottone per lanciarlo */
+  .controls-card {
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    margin: 1rem auto;
+    background: rgba(255,255,255,0.98);
+    border: 3px solid #4CAF50;
+    max-width: 400px;
+
+    /* container principale dei controlli */
+    .controls-container {
+      
+      /* container del dado centrato */
+      .dice-container {
+        text-align: center;
+
+        /* dado principale con animazioni */
+        .dice {
+          width: 90px;
+          height: 90px;
+          margin: 0 auto 1rem auto;
+          background: linear-gradient(135deg, #ffffff, #f5f5f5);
+          border: 4px solid #4CAF50;
+          border-radius: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+          transition: all 0.3s ease;
+
+          /* stato "rolling" con animazione di rotazione */
+          &.rolling {
+            animation: diceRoll 0.15s infinite;
+            border-color: #FF6B35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+          }
+
+          /* faccia del dado con contenuto */
+          .dice-face {
+            /* numero del dado */
+            .dice-number {
+              font-size: 2.5rem;
+              font-weight: bold;
+              color: #2E7D32;
+              text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            }
+
+            /* placeholder quando il dado non è stato lanciato */
+            .dice-placeholder {
+              font-size: 2.5rem;
+              opacity: 0.7;
+            }
+          }
+        }
+
+        /* bottone per lanciare il dado */
+        .roll-button {
+          border-radius: 25px;
+          height: 55px;
+          font-weight: bold;
+          font-size: 1.2rem;
+          background: linear-gradient(135deg, #4CAF50, #45a049);
+          box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+          
+          /* effetto hover sul bottone (solo se abilitato) */
+          &:not(.button-disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+          }
+        }
+
+        /* sotto il dado */
+        .dice-hint {
+          margin-top: 1rem;
+          color: #666;
+          font-style: italic;
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+
+  
+  /* card contenente l'elenco di tutti i giocatori */
+  .players-card {
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.98);
+    border: 3px solid #4CAF50;
+    margin: 1rem auto;
+    max-width: 600px;
+
+    /* titolo della card giocatori con icona */
+    ion-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #2E7D32;
+      font-weight: bold;
+    }
+
+    /* item per ogni giocatore nella lista */
+    .player-item {
+      margin-bottom: 0.5rem;
+      border-radius: 10px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      /* informazioni del giocatore con avatar */
+      .player-info {
+        /* avatar circolare del giocatore */
+        .player-avatar {
+          width: 45px;
+          height: 45px;
+          border-radius: 50%;
+          background: #2196F3;
+          color: white;
+          font-size: 1.3rem;
+          font-weight: bold;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 3px solid white;
+          box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+
+          /* avatar dell'utente corrente (verde con pulse) */
+          &.current-user {
+            background: #4CAF50;
+            animation: playerPulse 2s infinite;
+            border-color: #FFD700;
+            border-width: 4px;
+          }
+
+          /* avatar della CPU (arancione) */
+          &.cpu-player {
+            background: #ff9800;
+            border-color: #fff;
+          }
+        }
+      }
+
+      
+      /* etichette con nome e informazioni */
+      ion-label {
+        /* nome del giocatore */
+        h3 {
+          font-weight: bold;
+          color: #2E7D32;
+          font-size: 1.1rem;
+        }
+
+        /* informazioni aggiuntive del giocatore */
+        p {
+          color: #666;
+          margin: 0.3rem 0;
+          font-size: 0.95rem;
+
+          /* indicatore "salta turno" */
+          &.skip-turn {
+            color: #ff9800;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+          }
+        }
+      }
+    }
+  }
+
+  
+  /* container per il loading spinner */
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    
+    /* contenuto del loading con testo e icona */
+    .loading-content {
+      text-align: center;
+      color: white;
+
+      /* icona di caricamento animata */
+      .loading-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* testo descrittivo del loading */
+      p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  
+  /* card mostrata quando la partita è terminata/chiusa */
+  .closed-game-card {
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #9e9e9e, #bdbdbd, #e0e0e0);
+    border: 4px solid #616161;
+    
+    /* contenuto della card di chiusura */
+    .closed-content {
+      text-align: center;
+      padding: 1.5rem;
+
+      /* emoji per partita chiusa */
+      .closed-emojis {
+        font-size: 1.5rem;
+        margin: 0.5rem 0;
+        opacity: 0.8;
+      }
+
+      /* titolo principale della partita chiusa */
+      h2 {
+        color: #424242;
+        margin: 1rem 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      }
+
+      /* testo descrittivo della chiusura */
+      .closed-text {
+        color: #616161;
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 1rem 0;
+        line-height: 1.4;
+      }
+    }
+  }
+
+/* animazione di celebrazione per la card vincitore */
+@keyframes celebration {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.02) rotate(1deg);
+  }
+}
+
+/* effetto glow per caselle speciali */
+@keyframes specialGlow {
+  0% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  100% {
+    box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+  }
+}
+
+/* animazione pulse per pedine del giocatore corrente */
+@keyframes playerPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
+
+/* animazione bounce per elementi celebrativi */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* animazione pulse generica per elementi */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* animazione rotazione per il dado in movimento */
+@keyframes diceRoll {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* pulse per casella di partenza */
+@keyframes startPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.8);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(76, 175, 80, 1), 0 0 35px rgba(76, 175, 80, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+/* glow dorato per casella di arrivo */
+@keyframes victoryGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 215, 0, 1), 0 0 35px rgba(255, 215, 0, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+/* animazione bolle fluttuanti per lo sfondo */
+@keyframes floatingBubbles {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-30px) rotate(120deg);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(-15px) rotate(240deg);
+    opacity: 0.6;
+  }
+}
+
+/* animazione per caselle con più giocatori */
+@keyframes multiPlayerGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+
+/* adattamenti per schermi medi */
+@media (max-width: 768px) {
+  .game-content {
+    /* adattamento tabellone per tablet - riduzione a 7 colonne */
+    .board-card .board-container .board-grid {
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      
+      /* caselle più piccole per schermi tablet */
+      .board-cell {
+        min-height: 35px;
+        
+        /* numeri caselle più piccoli per tablet */
+        .cell-number {
+          font-size: 0.6rem;
+        }
+        
+        /* pedine più piccole per tablet */
+        .player-piece {
+          width: 20px;
+          height: 20px;
+          font-size: 0.6rem;
+          border-width: 2px;
+          
+          /* sovrapposizione ottimizzata per mobile */
+          &.stacked {
+            border-width: 2px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+          }
+          
+          /* pedina corrente più evidente su mobile */
+          &.current-user {
+            width: 22px;
+            height: 22px;
+            border-width: 3px;
+          }
+          
+          span {
+            font-size: 0.55rem;
+          }
+        }
+      }
+    }
+
+    /* adattamento controlli dado per tablet */
+    .controls-card .controls-container .dice-container .dice {
+      width: 60px;
+      height: 60px;
+      
+      /* contenuto dado ridimensionato */
+      .dice-face {
+        /* testo e icone del dado più piccoli */
+        span {
+          font-size: 1.5rem;
+        }
+        
+        /* icone del dado ridimensionate */
+        ion-icon {
+          font-size: 2rem;
+        }
+      }
+    }
+  }
+
+  /* ulteriori adattamenti specifici per il tabellone */
+  .board-card {
+    max-width: 95%;
+    margin: 0.5rem auto;
+    
+    /* griglia tabellone ottimizzata per mobile */
+    .board-container .board-grid {
+      max-width: 100%;
+      padding: 10px;
+      gap: 3px;
+      
+      /* caselle responsive per schermi piccoli */
+      .board-cell {
+        min-height: 40px;
+        
+        /* numeri delle caselle per schermi piccoli */
+        .cell-number {
+          font-size: 0.6rem;
+        }
+        
+        /* emoji delle caselle ridimensionate */
+        .cell-emoji {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+/* adattamenti per schermi molto piccoli  */
+@media (max-width: 480px) {
+  .game-content {
+    /* griglia ridotta a 6 colonne  */
+    .board-card .board-container .board-grid {
+      grid-template-columns: repeat(6, 1fr);
+      
+      /* caselle molto piccole  */
+      .board-cell {
+        min-height: 30px;
+        
+        /* numeri molto piccoli  */
+        .cell-number {
+          font-size: 0.5rem;
+        }
+      }
+    }
+  }
+
+  /*  tabellone per smartphone */
+  .board-card {
+    /* layout compatto per schermi molto piccoli */
+    .board-container .board-grid {
+      padding: 8px;
+      gap: 2px;
+      
+      /* caselle minime  */
+      .board-cell {
+        min-height: 35px;
+        
+        /* emoji ottimizzate */
+        .cell-emoji {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+
+
+/* alert per penalità e caselle speciali */
+:global(.penalty-alert) {
+  /* container principale con bordi arrotondati */
+  .alert-wrapper {
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  /* intestazione colorata dell'alert */
+  .alert-head {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .alert-message {
+    text-align: center;
+    font-size: 16px;
+    padding: 20px;
+    line-height: 1.5;
+    background: rgba(255,255,255,0.95);
+  }
+
+  .alert-button-group {
+    padding: 10px 20px 20px;
+    background: rgba(255,255,255,0.95);
+  }
+
+  .alert-button {
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 12px 20px;
+    transition: all 0.3s ease;
+  }
+
+  &.penalty-back {
+    .alert-wrapper {
+      background: linear-gradient(135deg, #ffebee, #ffcdd2);
+      border-color: #f44336;
+    }
+    
+    .alert-head {
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+    }
+    
+    .alert-button {
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+      color: white;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(244, 67, 54, 0.4);
+      }
+    }
+  }
+
+  &.penalty-skip {
+    .alert-wrapper {
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      border-color: #ff9800;
+    }
+    
+    .alert-head {
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+    }
+    
+    .alert-button {
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      color: white;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+      }
+    }
+  }
+}
+
+/* stili per le icone uniformi */
+.icon-inline {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+.icon-celebration {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin: 0 auto;
+}

@@ -1,0 +1,121 @@
+
+/** Ionic CSS  **/
+:root {
+  /** Colori primari gioco **/
+  --ion-color-primary: #3880ff;
+  --ion-color-primary-rgb: 56, 128, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #3171e0;
+  --ion-color-primary-tint: #4c8dff;
+
+  /** colori secondari **/
+  --ion-color-secondary: #3dc2ff;
+  --ion-color-secondary-rgb: 61, 194, 255;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #36abe0;
+  --ion-color-secondary-tint: #50c8ff;
+
+  /** successo **/
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  /** avvisi **/
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ac08;
+  --ion-color-warning-tint: #ffca22;
+
+  /** pericolo **/
+  --ion-color-danger: #eb445a;
+  --ion-color-danger-rgb: 235, 68, 90;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #cf3c4f;
+  --ion-color-danger-tint: #ed576b;
+
+  /** colori game **/
+  --game-primary: #2dd4bf; // Teal per gioco
+  --game-secondary: #f59e0b; // Amber per accenti
+  --game-board-bg: #f8fafc; // Sfondo board
+  --game-cell-border: #e2e8f0; // Bordi caselle
+  --special-cell-penalty: #ef4444; // Caselle penalità
+  --special-cell-bonus: #10b981; // Caselle bonus
+  --player-highlight: #8b5cf6; // Highlight giocatore
+
+  /** Gestioni di spazi **/
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+
+  /** Board Game dimensioni  **/
+  --board-cell-size: 50px;
+  --board-gap: 2px;
+  --dice-size: 70px;
+  --player-token-size: 24px;
+
+  /** Durata animazioni **/
+  --animation-fast: 0.2s;
+  --animation-normal: 0.3s;
+  --animation-slow: 0.5s;
+  --dice-roll-duration: 1s;
+  --player-move-duration: 0.6s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #428cff;
+    --ion-color-primary-rgb: 66,140,255;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255,255,255;
+    --ion-color-primary-shade: #3a7be0;
+    --ion-color-primary-tint: #5598ff;
+
+    --game-board-bg: #1e293b;
+    --game-cell-border: #475569;
+    --ion-background-color: #0f172a;
+    --ion-background-color-rgb: 15,23,42;
+    --ion-text-color: #ffffff;
+    --ion-text-color-rgb: 255,255,255;
+  }
+}
+
+/** 
+ * Responsive Breakpoints 
+ **/
+:root {
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+}
+
+/**
+ * Game Board stili
+ **/
+.game-board {
+  --cell-size: var(--board-cell-size);
+  --cell-gap: var(--board-gap);
+  --board-padding: var(--space-md);
+  
+  &.compact {
+    --cell-size: 40px;
+    --cell-gap: 1px;
+  }
+  
+  &.large {
+    --cell-size: 60px;
+    --cell-gap: 3px;
+  }
+}

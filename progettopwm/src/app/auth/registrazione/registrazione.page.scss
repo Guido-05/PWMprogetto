@@ -1,0 +1,250 @@
+/* container principale della registrazione colorato e animazioni */
+.register-content {
+  --background: linear-gradient(135deg, #f093fb 0%, #f5576c 25%, #4facfe 50%, #00f2fe 75%, #a8edea 100%);
+  position: relative;
+  overflow: hidden;
+
+  
+  /* elemento con bolle usando i colori  */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 25% 75%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(79, 172, 254, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(168, 237, 234, 0.3) 0%, transparent 50%);
+    animation: floatingBubbles 25s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    display: none;
+  }
+  
+  
+  /* container con layout  */
+  .register-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+
+  /* header con logo e descrizione per la registrazione */
+  .logo-section {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+
+    .logo-icon {
+      font-size: 8rem !important;
+      width: 8rem !important;
+      height: 8rem !important;
+      margin-bottom: 1rem;
+      animation: bounce 2s infinite;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 0.5rem 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+  }
+
+  
+  /* card con stessi colori personalizzati */
+  .register-card {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    backdrop-filter: blur(15px);
+    background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.9) 100%);
+    border: 2px solid rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f093fb, #f5576c, #4facfe, #00f2fe);
+      animation: cardTopBorder 3s linear infinite;
+    }
+
+    ion-card-title {
+      text-align: center;
+      color: var(--ion-color-primary);
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    ion-item {
+      margin-bottom: 1rem;
+      border-radius: 10px;
+
+      ion-icon {
+        color: var(--ion-color-primary);
+        margin-right: 10px;
+      }
+    }
+
+    .register-button {
+      margin: 2rem 0 1rem 0;
+      height: 50px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 1rem;
+
+      ion-button {
+        font-weight: bold;
+      }
+    }
+  }
+
+  
+  /* password identico */
+  .password-toggle {
+    --color: var(--ion-color-medium);
+    --padding-start: 8px;
+    --padding-end: 8px;
+    min-height: 40px;
+    z-index: 10;
+    position: relative;
+    pointer-events: auto;
+    cursor: pointer;
+    
+    ion-icon {
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+    
+    &:hover {
+      --color: var(--ion-color-primary);
+    }
+    
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  ion-item {
+    --inner-padding-end: 0;
+    position: relative;
+    
+    ion-input {
+      --padding-end: 50px;
+    }
+    
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .logo-section {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+
+/* animazione bounce condivisa tra login e registrazion */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* animazione bolle fluttuanti  */
+@keyframes floatingBubbles {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-30px) rotate(120deg);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(-15px) rotate(240deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes floatingEmojis {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-20px) rotate(360deg);
+  }
+}
+
+/* animazione bordo card colorati */
+@keyframes cardTopBorder {
+  0% {
+    background: linear-gradient(90deg, #f093fb, #f5576c, #4facfe, #00f2fe);
+  }
+  25% {
+    background: linear-gradient(90deg, #f5576c, #4facfe, #00f2fe, #f093fb);
+  }
+  50% {
+    background: linear-gradient(90deg, #4facfe, #00f2fe, #f093fb, #f5576c);
+  }
+  75% {
+    background: linear-gradient(90deg, #00f2fe, #f093fb, #f5576c, #4facfe);
+  }
+  100% {
+    background: linear-gradient(90deg, #f093fb, #f5576c, #4facfe, #00f2fe);
+  }
+}
+
+/* stili per le icone uniformi */
+.icon-inline {
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+  display: inline-block;
+}

@@ -1,0 +1,201 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* per testo*/
+@import "@ionic/angular/css/padding.css"; 
+@import "@ionic/angular/css/float-elements.css"; 
+@import "@ionic/angular/css/text-alignment.css"; 
+@import "@ionic/angular/css/text-transformation.css"; 
+@import "@ionic/angular/css/flex-utils.css"; 
+
+/* import per modalità scura*/
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+/* stili globali */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body {
+  margin: 0; 
+  padding: 0; 
+}
+
+/* sfondo personalizzato per le pagine */
+.page-background {
+  background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 30%, #81c995 70%, #7bb68a 100%);
+  min-height: 100vh; 
+}
+
+/* personalizzazione dello scrollbar */
+::-webkit-scrollbar {
+  width: 8px; 
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1); 
+  border-radius: 4px;
+}
+
+
+::-webkit-scrollbar-thumb {
+  background: rgba(76, 175, 80, 0.6); 
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(76, 175, 80, 0.8); 
+}
+
+/*animazioni */
+.fade-in {
+  animation: fadeIn 0.5s ease-in; /* animazione di dissolvenza */
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out; 
+}
+
+/* funzione di animazione per effetto dissolvenza */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* funzione di animazione per scorrimento */
+@keyframes slideUp {
+  from { 
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to { 
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* animazioni specifiche per gioco */
+@keyframes gameStart {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.game-start-animation {
+  animation: gameStart 0.6s ease-out; 
+}
+
+/* personalizzazione */
+.custom-toast {
+  --background: rgba(255,255,255,0.95);
+  --color: #2E7D32; 
+  --border-radius: 15px; 
+  --box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* personalizzazione degli alert */
+.custom-alert {
+  --backdrop-opacity: 0.7;
+  --background: rgba(255,255,255,0.98); 
+  --color: #2E7D32;
+}
+
+.custom-alert .alert-wrapper {
+  border-radius: 20px !important; 
+  backdrop-filter: blur(10px); 
+  border: 3px solid #4CAF50; 
+}
+
+.custom-alert .alert-header {
+  font-size: 1.3rem !important;
+  font-weight: bold !important; 
+  color: #2E7D32 !important; 
+}
+
+.custom-alert .alert-message {
+  font-size: 1.1rem !important; 
+  line-height: 1.4 !important; 
+  color: #424242 !important; 
+}
+
+/* personalizzazione del loading */
+.custom-loading {
+  --background: rgba(255,255,255,0.95); 
+  --color: #2E7D32;
+  --spinner-color: #4CAF50; 
+}
+
+.custom-loading .loading-wrapper {
+  border-radius: 20px !important;
+  backdrop-filter: blur(10px); 
+  border: 3px solid #4CAF50; 
+}
+
+/* personalizzazione delle emoji */
+.emoji-large {
+  font-size: 1.5rem; 
+  margin: 0 0.2rem; 
+}
+
+.emoji-bounce {
+  display: inline-block;
+  animation: emojiBounce 2s ease-in-out infinite; /* animazione continua di rimbalzo */
+}
+
+/* funzione di animazione per rimbalzo continuo  */
+@keyframes emojiBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0); 
+  }
+  40% {
+    transform: translateY(-8px); 
+  }
+  60% {
+    transform: translateY(-4px); 
+  }
+}
+
+/* stile globali per le icone  */
+.icon-inline {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  display: inline-block;
+  object-fit: contain;
+}
+
+.icon-emoji {
+  width: 32px;
+  height: 32px;
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.icon-celebration {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* stili uniforme per ion-icon  */
+ion-icon:not(.logo-icon) {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}

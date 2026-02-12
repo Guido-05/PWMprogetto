@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Gioco dell'Oca API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registrazione Utente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/register",
+          "host": ["{{base_url}}"],
+          "path": ["register"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Username by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/get_username/{{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["get_username", "{{user_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login Utente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": ["{{base_url}}"],
+          "path": ["login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crea Partita",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": \"{{user_id}}\",\n    \"vs_cpu\": false,\n    \"max_players\": 4,\n    \"max_cells\": 63,\n    \"num_cells\": 5,\n    \"cells\": null\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/create_game",
+          "host": ["{{base_url}}"],
+          "path": ["create_game"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lista Partite Disponibili",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/lista_games/{{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["lista_games", "{{user_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Unisciti a Partita",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": \"{{user_id}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/join_game",
+          "host": ["{{base_url}}"],
+          "path": ["join_game"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Stato Partita",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/game_state/{{game_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["game_state", "{{game_id}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Tira Dado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user_id\": \"{{user_id}}\",\n    \"game_id\": \"{{game_id}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/roll_dice",
+          "host": ["{{base_url}}"],
+          "path": ["roll_dice"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "user_id",
+      "value": "inserisci_user_id_qui"
+    },
+    {
+      "key": "game_id",
+      "value": "inserisci_game_id_qui"
+    }
+  ]
+}

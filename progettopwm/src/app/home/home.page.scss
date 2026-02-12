@@ -1,0 +1,843 @@
+/* container principale della lobby con gradiente di sfondo colorato e animazioni */
+.lobby-content {
+  --background: linear-gradient(135deg, #f093fb 0%, #f5576c 25%, #4facfe 50%, #00f2fe 75%, #a8edea 100%);
+  position: relative;
+  overflow: hidden;
+
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* tre gradient radiali sovrapposti per creare profondità */
+    background: 
+      radial-gradient(circle at 25% 75%, rgba(240, 147, 251, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(79, 172, 254, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(168, 237, 234, 0.3) 0%, transparent 50%);
+    animation: floatingBubbles 25s ease-in-out infinite;
+    z-index: 0;
+  }
+  
+  /* container principale con padding e z-index per stare sopra lo sfondo animato */
+  .lobby-container {
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1; /* Sopra lo sfondo animato */
+  }
+
+ 
+  /* sezione di benvenuto con logo, titolo animato e info utente */
+  .welcome-section {
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+
+    
+    /* icona principale del gioco con animazione bounce e effetto  */
+    .logo-icon {
+      font-size: 8rem !important;
+      width: 8rem !important;
+      height: 8rem !important;
+      margin-bottom: 1rem;
+      animation: gameIconBounce 3s ease-in-out infinite; 
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.5)); 
+    }
+
+    /* container del titolo principale con layout flessibile */
+    .welcome-title {
+      margin: 1rem 0;
+
+      /* titolo principale con layout flessibile per parole animate */
+      .main-title {
+        font-size: 3.2rem;
+        font-weight: bold;
+        margin: 1rem 0;
+        line-height: 1.3;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        align-items: center;
+
+        /* Riga del titolo */
+        .title-line {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          justify-content: center;
+        }
+
+
+        /* singola parola del titolo con effetti e animazioni  */
+        .title-word {
+          display: inline-block;
+          margin: 0 0.3rem;
+          font-weight: 900;
+          text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+          transition: all 0.3s ease;
+
+          /* Effetto hover su ogni parola */
+          &:hover {
+            transform: scale(1.05);
+          }
+
+          /* parola con arcobaleno*/
+          &.rainbow-text {
+            color: #e91e63;
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: unset;
+            background-clip: unset;
+            animation: colorCycle 4s ease-in-out infinite;
+          }
+
+          /* parola con gradiente */
+          &.gradient-text {
+            color: #2196f3;
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: unset;
+            background-clip: unset;
+            font-style: normal;
+          }
+
+          /* parola con brillante */
+          &.magic-text {
+            color: #ff9800;
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: unset;
+            background-clip: unset;
+            animation: magicShine 3s ease-in-out infinite;
+          }
+
+          /* parola con bounnce */
+          &.bounce-text {
+            color: #4caf50;
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: unset;
+            background-clip: unset;
+            animation: bounceColor 2s ease-in-out infinite;
+          }
+        }
+
+        /* emoji con animazione */
+        .title-emoji {
+          font-size: 3rem;
+          animation: emojiDance 2s ease-in-out infinite;
+          filter: drop-shadow(0 0 10px rgba(255,215,0,0.8)); /* Glow dorato */
+        }
+      }
+
+      /* decorazione sotto il titolo */
+      .title-decoration {
+        font-size: 1.5rem;
+        margin-top: 1rem;
+        animation: decorationFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+      }
+    }
+
+
+    /* badge con informazioni utente utilizzando effetti*/
+    .user-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1.2rem;
+      opacity: 0.95;
+      background: rgba(46, 125, 50, 0.8); 
+      color: white;
+      padding: 12px 25px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px); 
+      max-width: 300px;
+      margin: 0 auto;
+      border: 2px solid rgba(255,255,255,0.3); 
+      ion-icon {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  
+  /* container per le tre opzioni principali: Crea, Unisciti, CPU */
+  .game-options {
+    margin: 2rem 0;
+
+    
+    /* Card  per ogni opzione con effetti  */
+    .game-card {
+      height: 100%;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px); 
+      background: rgba(255,255,255,0.95);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+
+      /* Effetto hover con sollevamento */
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+      }
+
+      /* bordo colorato verde per l'opzione "Crea Partita" */
+      &.create-game {
+        border-left: 5px solid var(--ion-color-success); /* verde per creazione */
+      }
+
+      &.join-game {
+        border-left: 5px solid var(--ion-color-primary); /* blu per join */
+      }
+
+      &.vs-cpu {
+        border-left: 5px solid var(--ion-color-warning); /* arancione per CPU */
+      }
+
+      /* icone card */
+      .card-icon {
+        text-align: center;
+        margin-bottom: 1rem;
+        font-size: 3rem;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        ion-icon {
+          font-size: 3rem;
+          width: 3rem;
+          height: 3rem;
+        }
+      }
+
+      /* titolo card */
+      ion-card-title {
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #333;
+      }
+
+      /* contenuto card*/
+      ion-card-content {
+        text-align: center;
+        
+        /* Testo descrittivo */
+        p {
+          color: #555;
+          margin-bottom: 1.5rem;
+          font-size: 0.95rem;
+        }
+
+        /* Bottone di azione */
+        .action-button {
+          margin: 0;
+          height: 45px;
+          border-radius: 22px;
+          font-weight: bold;
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  
+  /* card principale contenente tutte le regole con bordo arcobaleno animato */
+  .rules-card {
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    backdrop-filter: blur(15px); /* Glass morphism forte */
+    background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(248,249,250,0.95) 100%);
+    margin-top: 2rem;
+    border: 4px solid;
+    border-image: linear-gradient(45deg, #4CAF50, #2196F3, #FF9800, #E91E63, #9C27B0, #4CAF50) 1;
+    position: relative;
+    overflow: hidden;
+
+
+    /* elemento per creare il bordo arcobaleno che ruota */
+    &::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(45deg, #4CAF50, #2196F3, #FF9800, #E91E63, #9C27B0, #4CAF50);
+      z-index: -1;
+      border-radius: 25px;
+      animation: rainbowBorder 3s linear infinite; 
+    }
+
+    /* layer sfondo */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: inherit;
+      border-radius: 21px;
+      z-index: -1;
+    }
+
+    /* container per titolo principale e sottotitolo delle regole */
+    ion-card-title {
+      text-align: center;
+      margin-bottom: 1rem;
+
+      /* titolo regole */
+      .rules-title {
+        color: #2E7D32;
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        background: linear-gradient(45deg, #4CAF50, #2196F3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* sottotitolo regole*/
+      .rules-subtitle {
+        color: #666;
+        font-size: 1rem;
+        font-weight: normal;
+        font-style: italic;
+        animation: sparkle 2s ease-in-out infinite;
+      }
+    }
+
+    /* Container principale per tutte le regole del gioco */
+    .rules-list {
+      margin-bottom: 1.5rem;
+
+      /* Item individuale per ogni regola e animazione */
+      .rule-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+        padding: 16px;
+        border-radius: 15px;
+        border-left: 5px solid; 
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        /* overlay con hover */
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          pointer-events: none;
+        }
+
+        /* effetto hover */
+        &:hover {
+          transform: translateX(5px);
+          box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+
+          &::before {
+            opacity: 1;
+          }
+
+          .rule-emoji {
+            transform: scale(1.2) rotate(10deg); 
+          }
+        }
+
+
+        /* Regole di movimento  */
+        &.move-rule {
+          background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.05));
+          border-left-color: #4CAF50; /* Verde per movimento */
+
+          &::before {
+            background: linear-gradient(45deg, rgba(76, 175, 80, 0.1), transparent);
+          }
+        }
+
+        &.danger-rule {
+          background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(255, 87, 34, 0.05));
+          border-left-color: #f44336; /* Rosso per pericolo */
+
+          &::before {
+            background: linear-gradient(45deg, rgba(244, 67, 54, 0.1), transparent);
+          }
+        }
+
+        &.warning-rule {
+          background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 193, 7, 0.05));
+          border-left-color: #ff9800; /* Arancione per avvertimenti */
+
+          &::before {
+            background: linear-gradient(45deg, rgba(255, 152, 0, 0.1), transparent);
+          }
+        }
+
+        &.victory-rule {
+          background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 193, 7, 0.1));
+          border-left-color: #FFD700; /* Oro per vittoria */
+
+          &::before {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), transparent);
+          }
+        }
+
+        &.special-rule {
+          background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(63, 81, 181, 0.05));
+          border-left-color: #2196F3; /* Blu per speciali */
+
+          &::before {
+            background: linear-gradient(45deg, rgba(33, 150, 243, 0.1), transparent);
+          }
+        }
+
+        /* emoji */
+        .rule-emoji {
+          font-size: 2rem;
+          min-width: 2.5rem;
+          text-align: center;
+          transition: all 0.3s ease;
+          filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* testo regola*/
+        .rule-content {
+          flex: 1;
+
+          /* titolo della regola */
+          .rule-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+          }
+
+          /* descrizione della regola */
+          .rule-description {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    /* footer regole */
+    .rules-footer {
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 2px dashed #4CAF50;
+      display: none; 
+    }
+  }
+}
+
+
+/* alert per configurazione del gioco (scelta numero giocatori) */
+:global(.custom-alert-game-config) {
+  .alert-wrapper {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  }
+
+  .alert-head {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .alert-sub-head {
+    background: rgba(76, 175, 80, 0.1);
+    color: #2E7D32;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .alert-message {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+    padding: 15px 20px;
+    line-height: 1.4;
+  }
+
+  .alert-radio-group {
+    padding: 20px;
+  }
+
+  .alert-radio-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    padding: 12px 0;
+    line-height: 1.3;
+  }
+
+  .alert-button-group {
+    padding: 10px 20px 20px;
+  }
+
+  .alert-button-confirm {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    margin: 5px;
+  }
+
+  .alert-button-cancel {
+    background: transparent;
+    color: #666;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    margin: 5px;
+  }
+}
+
+/* allert specifico per la sfida contro la CPU */
+:global(.custom-alert-cpu-challenge) {
+  .alert-wrapper {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+  }
+
+  .alert-head {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%); /* Arancione per CPU */
+    color: white;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .alert-sub-head {
+    background: rgba(255, 152, 0, 0.1);
+    color: #F57C00;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .alert-message {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+    padding: 15px 20px;
+    line-height: 1.5;
+    white-space: pre-line; /* permette a capo nel testo */
+  }
+
+  .alert-button-confirm {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+    margin: 5px;
+  }
+
+  .alert-button-cancel {
+    background: transparent;
+    color: #666;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    margin: 5px;
+  }
+}
+
+/* alert per messaggi di successo */
+:global(.custom-alert-success) {
+  .alert-wrapper {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #f0fff4 100%);
+  }
+
+  .alert-head {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .alert-button {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+  }
+}
+
+/* alert per conferma logout */
+:global(.custom-alert-logout) {
+  .alert-wrapper {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #ffffff 0%, #fff3e0 100%);
+  }
+
+  .alert-head {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+    color: white;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .alert-sub-head {
+    background: rgba(255, 152, 0, 0.1);
+    color: #F57C00;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .alert-message {
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+    padding: 15px 20px;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+
+  .alert-button-confirm {
+    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    margin: 5px;
+  }
+
+  .alert-button-cancel {
+    background: transparent;
+    color: #666;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    margin: 5px;
+  }
+}
+
+
+
+/* animazione bounce per l'icona del gioco */
+@keyframes gameIconBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  10% {
+    transform: translateY(-5px) rotate(-5deg);
+  }
+  30% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+  40% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  60% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+/* animazione pulse per gli elementi */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* animazione  bolle fluttuanti sfondo */
+@keyframes floatingBubbles {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-30px) rotate(120deg);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(-15px) rotate(240deg);
+    opacity: 0.6;
+  }
+}
+
+/*  colori per testo arcobaleno */
+@keyframes colorCycle {
+  0% { color: #e91e63; }
+  25% { color: #2196f3; }
+  50% { color: #4caf50; }
+  75% { color: #ff9800; }
+  100% { color: #e91e63; }
+}
+
+/*brillantezza per testo */
+@keyframes magicShine {
+  0%, 100% { 
+    color: #ff9800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+  50% { 
+    color: #ffc107;
+    text-shadow: 2px 2px 8px rgba(255, 193, 7, 0.5);
+  }
+}
+
+/* animazione bounce con movimento verticale */
+@keyframes bounceColor {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* emoji movimento */
+@keyframes emojiDance {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-5deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+
+/* fluttuazione per decorazioni */
+@keyframes decorationFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+/* animazione del bordo arcobaleno che ruota */
+@keyframes rainbowBorder {
+  0% {
+    background: linear-gradient(45deg, #4CAF50, #2196F3, #FF9800, #E91E63, #9C27B0, #4CAF50);
+  }
+  25% {
+    background: linear-gradient(45deg, #2196F3, #FF9800, #E91E63, #9C27B0, #4CAF50, #2196F3);
+  }
+  50% {
+    background: linear-gradient(45deg, #FF9800, #E91E63, #9C27B0, #4CAF50, #2196F3, #FF9800);
+  }
+  75% {
+    background: linear-gradient(45deg, #E91E63, #9C27B0, #4CAF50, #2196F3, #FF9800, #E91E63);
+  }
+  100% {
+    background: linear-gradient(45deg, #9C27B0, #4CAF50, #2196F3, #FF9800, #E91E63, #9C27B0);
+  }
+}
+
+
+/* effetto sparkle per sottotitoli */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+
+/* adattamenti per schermi piccoli (tablet e mobile) */
+@media (max-width: 768px) {
+  .lobby-content {
+    .welcome-section {
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .welcome-title {
+        .main-title {
+          font-size: 2.4rem;
+        }
+      }
+    }
+
+    .game-options {
+      ion-col {
+        padding: 5px;
+      }
+    }
+  }
+}
+
+/* adattamenti per schermi molto piccoli (smartphone) */
+@media (max-width: 480px) {
+  .lobby-content {
+    .welcome-section {
+      .welcome-title {
+        .main-title {
+          font-size: 2rem;
+        }
+      }
+    }
+  }
+}
+
+/* stili per le icone uniformi */
+.icon-inline {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  display: inline-block;
+}
+
+.icon-emoji {
+  width: 32px;
+  height: 32px;
+  display: block;
+  margin: 0 auto;
+}
+
+ion-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}

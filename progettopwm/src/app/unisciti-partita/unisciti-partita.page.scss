@@ -1,0 +1,334 @@
+.join-game-content {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+  position: relative;
+  overflow: hidden;
+
+  /* effetto bollle sullo sfondo  */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* effetto profondità */
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+    animation: floatingBubbles 20s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    display: none;
+  }
+  
+  /* header pagina con intestazione */
+  .page-header {
+    text-align: center;
+    color: white;
+    padding: 2rem 1rem;
+    position: relative;
+    z-index: 1; /* Sopra lo sfondo animato */
+
+    /* icona principale con animazione  */
+    .header-icon {
+      font-size: 8rem !important;
+      width: 8rem !important;
+      height: 8rem !important;
+      margin-bottom: 1rem;
+      animation: bounce 2s infinite;
+    }
+
+    /* titolo principale della pagina */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin: 1rem 0 0.5rem 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3); 
+    }
+
+    /* sottotitolo descrittivo */
+    p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+  }
+
+  /* contenitore delle partite */
+  .games-container {
+    padding: 0 1rem 2rem 1rem;
+    position: relative;
+    z-index: 1; /* sopra lo sfondo animato */
+  }
+
+  /* card mostrata quando non ci sono partite disponibili */
+  .no-games-card {
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.95);
+
+    .no-games-content {
+      text-align: center;
+      padding: 2rem 1rem;
+
+      
+      .no-games-icon {
+        font-size: 4rem;
+        color: var(--ion-color-medium);
+        margin-bottom: 1.5rem;
+        opacity: 0.5;
+      }
+
+      /* titolo del messaggio */
+      h2 {
+        color: black;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      /* testo descrittivo */
+      p {
+        color: var(--ion-color-medium);
+        margin-bottom: 2rem;
+        line-height: 1.5;
+      }
+
+      /* bbottone di azione */
+      ion-button {
+        border-radius: 25px;
+        height: 45px;
+        font-weight: bold;
+      }
+    }
+  }
+
+  /* lista partite disponibili */
+  .games-list {
+    /* singola partita */
+    .game-item {
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px); 
+      background: rgba(255,255,255,0.95);
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--ion-color-primary); 
+
+      /* header card partita */
+      .game-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+
+        /* titolo partita */
+        ion-card-title {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          color: #333;
+          font-size: 1.2rem;
+          font-weight: bold;
+          margin: 0;
+
+          /* emoji animata accanto al titolo */
+          .game-emoji {
+            font-size: 1.5rem;
+            animation: bounce 3s infinite;
+          }
+
+          /* icona del gioco */
+          ion-icon {
+            color: var(--ion-color-primary);
+            font-size: 1.3rem;
+          }
+        }
+
+        /* badge stato partita*/
+        .status-badge {
+          border-radius: 15px;
+          font-size: 0.8rem;
+          font-weight: bold;
+        }
+      }
+
+      /* informazioni partita */
+      .game-info {
+        margin-bottom: 1.5rem;
+
+        /* riga info */
+        .info-item {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          margin-bottom: 0.5rem;
+          color: #555;
+
+          /* icone delle informazioni */
+          ion-icon {
+            color: var(--ion-color-primary);
+            font-size: 1.1rem;
+          }
+
+          /* testo delle informazioni */
+          span {
+            font-size: 0.95rem;
+            color: #555;
+          }
+        }
+      }
+
+      /* bottone per la partita */
+      .join-button {
+        border-radius: 25px;
+        height: 45px;
+        font-weight: bold;
+        margin: 0;
+
+        /* icona nel bottone */
+        ion-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+
+  /* contenitore caricamento */
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    position: relative;
+    z-index: 1;
+    
+    .loading-content {
+      text-align: center;
+      color: white;
+
+      /* icona di caricamento animata */
+      .loading-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* testo di caricamento */
+      p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  /* stili per le partite non accessibili */
+  .disabled-game {
+    opacity: 0.6;
+    
+    ion-card {
+      background: var(--ion-color-light);
+      border: 2px dashed var(--ion-color-medium);
+    }
+  }
+
+  /* container per i badge multipli */
+  .badges-container {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* badge di accesso */
+  .access-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* indicatore di posizione */
+  .position-indicator {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+    font-weight: normal;
+    margin-left: 0.5rem;
+  }
+}
+
+
+/* animazioni bounce per icone ed emoji  */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* animazioni pulse per caricamento*/
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* animazioni fluttuante sfondo*/
+@keyframes floatingBubbles {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-30px) rotate(120deg);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translateY(-15px) rotate(240deg);
+    opacity: 0.6;
+  }
+}
+
+
+/* stile per il mobile */
+@media (max-width: 768px) {
+  .join-game-content {
+    .page-header {
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      p {
+        font-size: 1rem; 
+      }
+    }
+
+    /* layout delle partiteper mobile */
+    .games-list .game-item {
+      .game-header {
+        flex-direction: column; 
+        align-items: flex-start;
+        
+        .status-badge {
+          align-self: flex-end;
+        }
+      }
+    }
+  }
+}
